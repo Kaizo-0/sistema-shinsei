@@ -13,7 +13,7 @@ body {
     padding: 20px;
 }
 
-/* Efeito Scanline Fixo para Mobile e PC */
+/* Efeito Scanline */
 body::before {
     content: "";
     position: fixed;
@@ -49,11 +49,11 @@ input {
     color: #00ff41 !important;
     width: 100%;
     outline: none;
-    font-size: 16px; /* Evita zoom forçado no mobile */
+    font-size: 16px;
     font-family: 'Courier New', monospace;
 }
 
-#togglePassword { background: transparent; border: none; color: #00ff41; cursor: pointer; padding: 0 5px; }
+#togglePassword { background: transparent; border: none; color: #00ff41; cursor: pointer; }
 
 #main-btn {
     background: transparent;
@@ -66,13 +66,12 @@ input {
     cursor: pointer;
     margin-top: 10px;
     transition: 0.3s;
-    text-transform: uppercase;
 }
 
 #main-btn:hover { background: #00ff41; color: #000; box-shadow: 0 0 15px #00ff41; }
 
 .progress-bar-container { width: 100%; height: 10px; border: 1px solid #00ff41; margin: 20px 0; background: #000; }
-#progress-bar { width: 0%; height: 100%; background: #00ff41; box-shadow: 0 0 10px #00ff41; transition: width 0.1s linear; }
+#progress-bar { width: 0%; height: 100%; background: #00ff41; box-shadow: 0 0 10px #00ff41; }
 
 #secret-image {
     width: 100%;
@@ -96,7 +95,6 @@ input {
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
-    border: 1px solid #00ff41;
 }
 
 .download-btn:hover { background: transparent; color: #00ff41; box-shadow: 0 0 10px #00ff41; }
@@ -106,9 +104,3 @@ input {
 @keyframes blink { 50% { opacity: 0; } }
 .shake { animation: shake 0.4s; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
-/* Ajustes para telas bem pequenas */
-@media (max-width: 360px) {
-    .container { padding: 20px 10px; }
-    h1 { font-size: 1.2rem; }
-}

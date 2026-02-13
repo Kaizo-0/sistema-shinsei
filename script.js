@@ -1,4 +1,3 @@
-// Gerenciador do Olhinho
 const togglePassword = document.querySelector('#togglePassword');
 const passwordField = document.querySelector('#password');
 
@@ -12,7 +11,6 @@ function checkAccess() {
     const codename = document.getElementById('codename').value.trim().toLowerCase();
     const password = document.getElementById('password').value;
     
-    // Lista de Codinomes Autorizados
     const validCodenames = ["outlaw", "zero", "kyuukky", "ashen", "pink rabbit", "star", "ksb", "synterion", "luna", "kitsune", "kaze", "jinx", "solvain", "mu'du", "kinesis", "zeldris", "hewies", "lynx", "tsuki", "kj-neo", "seven", "hades", "nezha", "django", "berserker", "cherry", "rina", "kurokaze", "max verstapen", "harriet", "suki-metal", "ise", "dama de la noche", "saturno", "doyi", "nocturne", "phantom", "fuchs", "warner", "dex", "vorthas", "ghost", "hachi", "m.k", "j.one", "yue", "eris", "viggo", "marina"];
 
     if (validCodenames.includes(codename) && password === "shinseidriftcircuit") {
@@ -50,12 +48,9 @@ function startLoading() {
 function showContent() {
     document.getElementById('loader-screen').style.display = 'none';
     document.getElementById('content-screen').style.display = 'block';
-    
-    const bgMusic = document.getElementById('bg-music');
-    bgMusic.play().catch(e => console.log("Navegador bloqueou áudio automático."));
+    document.getElementById('bg-music').play().catch(e => console.log("Áudio bloqueado pelo navegador."));
 }
 
-// Atalho Tecla Enter
 document.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') checkAccess();
 });
