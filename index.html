@@ -4,33 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>PROTOCOLO SHINSEI - ACESSO RESTRITO</title>
-    
     <link rel="icon" type="image/png" href="favicon.png">
-    
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="crt">
+
+    <canvas id="matrix-canvas"></canvas>
 
     <div class="main-wrapper">
         <div id="login-screen" class="container">
-            <h1 class="glitch">REDE FANTASMA</h1>
+            <h1 class="glitch-text" data-text="REDE FANTASMA">REDE FANTASMA</h1>
             <div class="input-group">
                 <div class="terminal-field">
                     <span class="prefix">></span>
-                    <input type="text" id="codename" placeholder="CODINOME..." autocomplete="off">
+                    <input type="text" id="codename" placeholder="CODINOME" autocomplete="off">
                 </div>
                 <div class="terminal-field">
                     <span class="prefix">></span>
-                    <input type="password" id="password" placeholder="CHAVE...">
+                    <input type="password" id="password" placeholder="CHAVE_MESTRE">
                     <button type="button" id="togglePassword">👁️</button>
                 </div>
             </div>
-            <button id="main-btn" onclick="checkAccess()">INICIAR SEQUÊNCIA</button>
-            <p id="error-msg"></p>
+            <button id="main-btn" type="button" onclick="checkAccess()">INICIAR SEQUÊNCIA</button>
+            <p id="error-msg" class="terminal-alert"></p>
         </div>
 
         <div id="loader-screen" class="container" style="display: none;">
-            <h2 class="access-granted">PROCESSANDO...</h2>
+            <h2 class="access-granted">DECRIPTANDO PROTOCOLO...</h2>
             <div class="progress-bar-container">
                 <div id="progress-bar"></div>
             </div>
@@ -38,12 +38,17 @@
         </div>
 
         <div id="content-screen" class="container" style="display: none;">
-            <h2 class="access-granted">ACESSO CONCEDIDO</h2>
+            <div class="header-content">
+                <h2 class="access-granted">ACESSO CONCEDIDO</h2>
+            </div>
+            
             <img src="image_c1e59c.jpg" alt="Revelação" id="secret-image">
+            
             <div class="download-section">
+                <button id="mute-btn" class="hacker-btn-secondary" onclick="toggleMute()">MÚSICA: 🔊</button>
                 <p class="join-text">Will you join us?</p>
                 <a href="image_c1e59c.jpg" download="Drift_Protocol_Data.jpg" class="download-btn">
-                    DOWNLOAD IMAGE
+                    DOWNLOAD IMAGEM
                 </a>
             </div>
         </div>

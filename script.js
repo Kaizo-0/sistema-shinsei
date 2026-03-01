@@ -1,27 +1,34 @@
+// CONFIGURAÇÃO DE ACESSO
+const SENHA_MESTRE = "tunnelescape"; 
+const validCodenames = [
+    "outlaw", "zero", "ashen", "pink rabbit", "star", "ksb", "synterion", 
+    "luna", "kitsune", "jinx", "hewies", "lynx", "tsuki", "kj-neo", 
+    "seven", "nezha", "django", "cherry", "rina", "kurokaze", 
+    "ise", "doyi", "nocturne", "phantom", "vorthas", "m.k", "j.one", 
+    "yue", "eris", "viggo", "marina", "maxy", "thundrex", "rubyrose", 
+    "miya chinen", "narcisism shutter", "evelynn", "akiva", 
+    "scarlet viper", "kuro lotus", "lovegood", "d'roy", "shea", 
+    "chinês", "serk"
+];
+
 const togglePassword = document.querySelector('#togglePassword');
 const passwordField = document.querySelector('#password');
 
 togglePassword.addEventListener('click', () => {
     const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
     passwordField.setAttribute('type', type);
-    togglePassword.textContent = type === 'password' ? '👁️' : '🕶️';
 });
 
 function checkAccess() {
     const codename = document.getElementById('codename').value.trim().toLowerCase();
     const password = document.getElementById('password').value;
-    
-    const validCodenames = ["outlaw", "zero", "kyuukky", "ashen", "pink rabbit", "star", "ksb", "synterion", "luna", "kitsune", "kaze", "jinx", "solvain", "mu'du", "kinesis", "zeldris", "hewies", "lynx", "tsuki", "kj-neo", "seven", "hades", "nezha", "django", "berserker", "cherry", "rina", "kurokaze", "max verstapen", "harriet", "suki-metal", "ise", "dama de la noche", "saturno", "doyi", "nocturne", "phantom", "fuchs", "warner", "dex", "vorthas", "ghost", "hachi", "m.k", "j.one", "yue", "eris", "viggo", "marina"];
 
-    if (validCodenames.includes(codename) && password === "shinseidriftcircuit") {
+    if (validCodenames.includes(codename) && password === SENHA_MESTRE) {
         document.getElementById('sound-granted').play();
         startLoading();
     } else {
         document.getElementById('sound-denied').play();
-        const container = document.querySelector('.container');
-        container.classList.add('shake');
-        setTimeout(() => container.classList.remove('shake'), 400);
-        document.getElementById('error-msg').innerText = "IDENTIDADE INVÁLIDA";
+        document.getElementById('error-msg').innerText = "ERRO: ACESSO NEGADO";
     }
 }
 
@@ -34,23 +41,60 @@ function startLoading() {
     const text = document.getElementById('progress-text');
 
     const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 8) + 2; 
+        progress += Math.floor(Math.random() * 5) + 2; 
         if (progress >= 100) {
             progress = 100;
             clearInterval(interval);
-            setTimeout(showContent, 600);
+            setTimeout(showContent, 500);
         }
         bar.style.width = progress + '%';
         text.innerText = progress + '%';
-    }, 140);
+    }, 100);
 }
 
 function showContent() {
     document.getElementById('loader-screen').style.display = 'none';
     document.getElementById('content-screen').style.display = 'block';
-    document.getElementById('bg-music').play().catch(e => console.log("Áudio bloqueado pelo navegador."));
+    document.getElementById('matrix-canvas').style.opacity = "0.15"; // Ativa fundo Matrix
+    startMatrix();
+    document.getElementById('bg-music').play();
 }
 
-document.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') checkAccess();
-});
+function toggleMute() {
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.muted = !bgMusic.muted;
+    document.getElementById('mute-btn').innerText = bgMusic.muted ? "SISTEMA DE ÁUDIO: 🔇" : "SISTEMA DE ÁUDIO: 🔊";
+}
+
+// LÓGICA DA CHUVA MATRIX
+function startMatrix() {
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()*&^%";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let i = 0; i < columns; i++) drops[i] = 1;
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#00ff41";
+        ctx.font = fontSize + "px arial";
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = letters.charAt(Math.floor(Math.random() * letters.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 33);
+}
+
+document.addEventListener('keypress', (e) => { if (e.key === 'Enter') checkAccess(); });

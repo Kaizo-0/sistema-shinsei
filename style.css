@@ -1,44 +1,73 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Share Tech Mono', monospace;
+}
 
 body {
     background-color: #000;
     color: #00ff41;
-    font-family: 'Courier New', Courier, monospace;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    overflow: hidden;
     position: relative;
     padding: 20px;
 }
 
-/* Efeito Scanline */
+/* Canvas da Matrix */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0; /* Invisível até o login */
+    transition: opacity 2s ease;
+}
+
+/* Scanlines e Brilho CRT */
 body::before {
     content: "";
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
-    background-size: 100% 4px;
-    z-index: 100;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+    background-size: 100% 3px;
+    z-index: 1000;
     pointer-events: none;
 }
 
-.main-wrapper { z-index: 10; width: 100%; max-width: 480px; }
+.main-wrapper { 
+    z-index: 10; 
+    width: 100%; 
+    max-width: 480px; 
+    position: relative;
+}
 
 .container {
-    background: rgba(0, 15, 0, 0.95);
+    background: rgba(0, 15, 0, 0.9);
     border: 1px solid #00ff41;
-    padding: 30px 20px;
+    padding: 40px 25px;
     text-align: center;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+.glitch-text {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px #00ff41;
 }
 
 .terminal-field {
     display: flex;
     align-items: center;
-    background: rgba(0, 40, 0, 0.3);
-    border-left: 3px solid #00ff41;
+    background: rgba(0, 40, 0, 0.4);
+    border: 1px solid rgba(0, 255, 65, 0.5);
     margin: 15px 0;
     padding: 12px;
 }
@@ -49,58 +78,50 @@ input {
     color: #00ff41 !important;
     width: 100%;
     outline: none;
-    font-size: 16px;
-    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    margin-left: 10px;
 }
 
-#togglePassword { background: transparent; border: none; color: #00ff41; cursor: pointer; }
-
 #main-btn {
-    background: transparent;
-    border: 1px solid #00ff41;
-    color: #00ff41;
+    background: #00ff41;
+    color: #000;
+    border: none;
     padding: 15px;
     width: 100%;
+    font-size: 1.2rem;
     font-weight: bold;
-    letter-spacing: 3px;
     cursor: pointer;
     margin-top: 10px;
     transition: 0.3s;
 }
 
-#main-btn:hover { background: #00ff41; color: #000; box-shadow: 0 0 15px #00ff41; }
+#main-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 20px #fff;
+}
 
-.progress-bar-container { width: 100%; height: 10px; border: 1px solid #00ff41; margin: 20px 0; background: #000; }
+.terminal-alert { color: #ff0000; margin-top: 15px; font-weight: bold; }
+
+.progress-bar-container { width: 100%; height: 8px; border: 1px solid #00ff41; margin: 25px 0; }
 #progress-bar { width: 0%; height: 100%; background: #00ff41; box-shadow: 0 0 10px #00ff41; }
 
 #secret-image {
-    width: 100%;
-    height: auto;
-    max-height: 50vh;
-    object-fit: contain;
-    border: 1px solid #00ff41;
-    margin-top: 15px;
-    opacity: 0;
-    animation: reveal 1.5s steps(12) forwards;
+    width: 100%; height: auto; border: 1px solid #00ff41;
+    opacity: 0; animation: reveal 1s forwards;
 }
 
-.download-section { margin-top: 20px; border-top: 1px dashed rgba(0, 255, 65, 0.3); padding-top: 20px; }
-.join-text { color: #fff; text-shadow: 0 0 5px #00ff41; margin-bottom: 15px; font-weight: bold; }
+@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+
+.download-section { margin-top: 25px; border-top: 1px solid #00ff41; padding-top: 20px; }
+
+.hacker-btn-secondary {
+    background: transparent; border: 1px solid #00ff41; color: #00ff41;
+    padding: 8px 15px; cursor: pointer; margin-bottom: 15px;
+}
 
 .download-btn {
-    display: inline-block;
-    background: #00ff41;
-    color: #000;
-    padding: 12px 25px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
+    display: inline-block; background: #00ff41; color: #000;
+    padding: 12px; text-decoration: none; font-weight: bold; width: 100%;
 }
 
-.download-btn:hover { background: transparent; color: #00ff41; box-shadow: 0 0 10px #00ff41; }
-
-@keyframes reveal { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
-.prefix { animation: blink 0.8s infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.shake { animation: shake 0.4s; }
-@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+#togglePassword { background: transparent; border: none; color: #00ff41; cursor: pointer; }
